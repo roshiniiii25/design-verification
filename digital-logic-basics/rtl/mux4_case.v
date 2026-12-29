@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module mux4_case (
     input wire [7:0] d0,
     input wire [7:0] d1,

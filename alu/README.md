@@ -49,16 +49,40 @@ A parameterized combinational Arithmetic Logic Unit implemented in Verilog. The 
 iverilog -Wall -s alu -o sim/alu8.out rtl/alu.v
 ```
 
-## Project Status
+## Verification
 
-- [x] Design specification
-- [x] Basic ALU implementation
-- [x] Status flag implementation
-- [x] Parameterization
-- [ ] Directed functional verification
-- [ ] Self-checking testbench
-- [ ] Randomized testing
-- [ ] Functional coverage analysis
+The ALU was verified using a self-checking Verilog testbench with reusable tasks, automated output comparisons, detailed failure diagnostics, and pass/fail counters.
+
+### Directed Testing
+
+- 24 directed test vectors
+- All eight ALU operations tested
+- Result, zero, carry/borrow, overflow, and negative flags checked
+- Normal, boundary, corner, and operation transition scenarios
+- 24/24 tests passed in the default 8-bit configuration
+
+### Mutation Testing
+
+To evaluate the effectiveness of the testbench, three deliberate RTL faults were introduced independently using temporary copies of the design.
+
+| Injected Fault | Passed Tests | Failed Tests | Detected |
+|---|---:|---:|---|
+| AND replaced with OR | 22 | 2 | Yes |
+| Reversed subtraction borrow | 20 | 4 | Yes |
+| Disabled signed overflow detection | 19 | 5 | Yes |
+
+All three injected faults were successfully detected.
+
+### Tools
+
+- Icarus Verilog
+- VVP
+- GTKWave
+- Git and GitHub
+
+### Current Limitations
+
+Verification currently consists of directed testing at the default 8-bit width. Future improvements include randomized testing, independent reference models, multi-width verification, and coverage analysis.
 
 ## Learning Objectives
 
