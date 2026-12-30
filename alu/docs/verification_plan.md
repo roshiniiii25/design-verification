@@ -276,3 +276,66 @@ The initial directed verification of the 8-bit ALU successfully passed all 24 te
 Mutation testing further demonstrated that the self-checking testbench can detect the selected functional and status flag faults.
 
 The current verification environment provides a foundation for future randomized, coverage-driven and multi-configuration verification.
+
+
+## Randomized Verification
+
+### Objective
+
+Extend the directed ALU verification environment with automated randomized stimulus generation and independent expected output calculation.
+
+### Verification Methodology
+
+- Implemented an independent behavioral reference model using Verilog functions.
+- Used integer arithmetic to calculate unsigned carry, subtraction borrow and signed overflow.
+- Validated the reference model against 24 manually calculated directed test vectors.
+- Implemented a reusable randomized checking task.
+- Compared the ALU result and all four status flags against the reference model.
+- Implemented runtime-configurable seeds and test counts using `$value$plusargs`.
+- Used case equality to detect output mismatches, including unexpected unknown values for known expected outputs.
+
+### Regression Results
+
+| Seed | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| 42 | 1,000 | 1,000 | 0 |
+| 100 | 1,000 | 1,000 | 0 |
+| 2027 | 1,000 | 1,000 | 0 |
+| 42 | 10,000 | 10,000 | 0 |
+| Total | 13,000 | 13,000 | 0 |
+
+All four regression runs passed reference model validation with 24/24 successful cases.
+
+### Randomized Mutation Testing
+
+A temporary RTL mutation was introduced by replacing the logical right shift with a signed arithmetic right shift.
+
+| Seed | Tests | Passed | Failed | Mutation detected |
+|---|---:|---:|---:|---|
+| 42 | 1,000 | 939 | 61 | Yes |
+| 42 (repeat) | 1,000 | 939 | 61 | Yes |
+| 100 | 1,000 | 944 | 56 | Yes |
+
+The mutation was successfully detected using both seeds. Repeating seed 42 reproduced the same failing test numbers, operands and output mismatches.
+
+The theoretical failure rate was approximately 6.25%, assuming uniform and independent stimulus. Observed failure rates were 6.1% and 5.6%.
+
+### Example Failure Analysis
+
+- Opcode: `111` (LSR)
+- Operand A: `8'hD3`
+- Operand B: `8'hE3`
+- Expected result: `8'h69`
+- Actual result: `8'hE9`
+- Expected packed output: `12'h690`
+- Actual packed output: `12'hE91`
+
+The incorrect arithmetic shift propagated the sign bit, causing mismatches in both the result and negative flag.
+
+### Limitations and Future Improvements
+
+- Randomized verification currently targets the 8-bit ALU configuration.
+- The regression contains 13,000 test executions, not necessarily 13,000 unique input combinations.
+- Functional and code coverage have not yet been measured.
+- Random stimulus does not guarantee that every corner case has been exercised.
+- Future improvements include functional coverage, constrained random stimulus, multi-width verification and automated regression scripts.

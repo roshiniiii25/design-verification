@@ -1,0 +1,32 @@
+[1mdiff --git a/alu/README.md b/alu/README.md[m
+[1mindex 2d1ea2a..ab3cbbd 100644[m
+[1m--- a/alu/README.md[m
+[1m+++ b/alu/README.md[m
+[36m@@ -86,4 +86,24 @@[m [mVerification currently consists of directed testing at the default 8-bit width.[m
+ [m
+ ## Learning Objectives[m
+ [m
+[31m-Develop practical experience in digital RTL design, parameterized hardware, arithmetic operations, status flag generation and functional verification.[m
+\ No newline at end of file[m
+[32m+[m[32mDevelop practical experience in digital RTL design, parameterized hardware, arithmetic operations, status flag generation and functional verification.[m
+[32m+[m
+[32m+[m[32m### Randomized Verification Results[m
+[32m+[m
+[32m+[m[32mThe ALU verification environment includes an independent behavioral reference model, automated randomized stimulus generation, self-checking tasks and reproducible multi-seed regression testing.[m
+[32m+[m
+[32m+[m[32m- 24/24 directed reference model validation tests passed.[m
+[32m+[m[32m- 13,000/13,000 randomized DUT test executions passed across four regression runs using three distinct seeds.[m
+[32m+[m[32m- Successfully detected an intentionally introduced arithmetic right-shift mutation.[m
+[32m+[m[32m- Demonstrated reproducible failure sequences using identical random seeds.[m
+[32m+[m[32m- Supports runtime-configurable seeds and test counts.[m
+[32m+[m
+[32m+[m[32m#### Running Randomized Verification[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32miverilog -Wall -s alu_random_tb -o sim/alu_random_tb.out rtl/alu.v tb/alu_random_tb.v[m
+[32m+[m
+[32m+[m[32mvvp sim/alu_random_tb.out +SEED=42 +NUM_TESTS=10000[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mSee `docs/verification_plan.md` for detailed verification methodology, regression results, mutation testing and current limitations.[m
+\ No newline at end of file[m

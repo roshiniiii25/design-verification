@@ -87,3 +87,23 @@ Verification currently consists of directed testing at the default 8-bit width. 
 ## Learning Objectives
 
 Develop practical experience in digital RTL design, parameterized hardware, arithmetic operations, status flag generation and functional verification.
+
+### Randomized Verification Results
+
+The ALU verification environment includes an independent behavioral reference model, automated randomized stimulus generation, self-checking tasks and reproducible multi-seed regression testing.
+
+- 24/24 directed reference model validation tests passed.
+- 13,000/13,000 randomized DUT test executions passed across four regression runs using three distinct seeds.
+- Successfully detected an intentionally introduced arithmetic right-shift mutation.
+- Demonstrated reproducible failure sequences using identical random seeds.
+- Supports runtime-configurable seeds and test counts.
+
+#### Running Randomized Verification
+
+```bash
+iverilog -Wall -s alu_random_tb -o sim/alu_random_tb.out rtl/alu.v tb/alu_random_tb.v
+
+vvp sim/alu_random_tb.out +SEED=42 +NUM_TESTS=10000
+```
+
+See `docs/verification_plan.md` for detailed verification methodology, regression results, mutation testing and current limitations.
