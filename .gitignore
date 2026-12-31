@@ -14,3 +14,10 @@
 
 # Python cache
 __pycache__/
+
+# Python virtual environment
+.venv/
+
+# Cocotb generated simulation files
+sim_build/
+results.xml
